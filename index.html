@@ -5,39 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Altan Cermik's Collection of Things</title>
 <style>
-  body { margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
-         background:#17324d; color:#1f2a33; font:1.1rem/1.6 Georgia, serif; }
-  .page { box-sizing:border-box; width:min(92vw, 34rem); min-height:70vh; padding:2.5rem 2rem;
-          background:#f3efe2; border-left:12px solid #a8326b; border-radius:4px 12px 12px 4px;
-          box-shadow:0 12px 30px #0006; transform-origin:left; animation:turn .5s ease; }
-  .cover { background:#a8326b; color:#fff; border-color:#7d2450; text-align:center; }
-  h1, h2 { line-height:1.2; }
-  h2 { border-bottom:3px double #8fa99a; }
-  button { font:inherit; margin:1rem .4rem 0; padding:.4rem 1.2rem; cursor:pointer; }
-  @keyframes turn { from { transform:perspective(900px) rotateY(-35deg); opacity:0; } }
-  @media (prefers-reduced-motion: reduce) { .page { animation:none; } }
+  :root { color-scheme: light; --paper:#e4ece4; --ink:#17324d; --stamp:#a8326b; --line:#8fa99a; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --paper:#102334; --ink:#e4ece4; --stamp:#f08fbd; --line:#46677a; }
+  }
+  body { margin:0; padding:2rem 1.25rem; background:var(--paper); color:var(--ink); font:1.1rem/1.6 Georgia, serif; }
+  main { max-width:38rem; margin:auto; }
+  h1 { font-size:2.4rem; line-height:1.15; margin:0 0 .5rem; }
+  h2 { font-size:1.5rem; margin:2.5rem 0 .5rem; border-bottom:3px double var(--line); }
+  h3 { color:var(--stamp); margin-bottom:.25rem; }
+  .typing::after { content:"|"; color:var(--stamp); }
 </style>
 </head>
 <body>
+<main>
+  <h1 id="title">Welcome to Altan Cermik's Collection of Things</h1>
+  <p id="subtitle">A work in progress of random things I am doing.</p>
 
-<section class="page cover">
-  <h1>Altan Cermik's Collection of Things</h1>
-  <p>Open to begin.</p>
-</section>
-
-<section class="page">
-  <h2 id="welcome">Welcome to Altan Cermik's Collection of Things</h2>
-  <p id="intro">A work in progress of random things I am doing.</p>
-</section>
-
-<section class="page">
-  <h2>Chapter 1: Places</h2>
+  <h2>Places</h2>
   <h3>Europe</h3>
-  <ul><li>Denmark</li><li>Sweden</li><li>Poland</li><li>Austria</li><li>Turkey</li></ul>
+  <ul>
+    <li>Denmark</li>
+    <li>Sweden</li>
+    <li>Poland</li>
+    <li>Austria</li>
+    <li>Turkey</li>
+  </ul>
   <h3>Asia</h3>
-  <ul><li>Coming soon</li></ul>
-</section>
+  <ul>
+    <li>Coming soon</li>
+  </ul>
+</main>
 
-<section class="page">
-  <h2>Chapter 2: Art</h2>
-  <p>Sketches, photos and experiments will go
+<script>
+  const title = document.getElementById("title");
+  const subtitle = document.getElementById("subtitle");
+
+  function type(el, text, done) {
+    let i = 0;
+    el.classList.add("typing");
+    const timer = setInterval(() => {
+      el.textContent = text.slice(0, ++i);
+      if (i === text.length) {
+        clearInterval(timer);
+        el.classList.remove("typing");
+        if (done) done();
+      }
+    }, 50);
+  }
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const first = title.textContent;
+    const second = subtitle.textContent;
+    title.textContent = "";
+    subtitle.textContent = "";
+    type(title, first, () => type(subtitle, second));
+  }
+</script>
+</body>
+</html>
