@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Field Journal</title>
+<style>
+  :root { color-scheme: light; --paper:#e4ece4; --ink:#17324d; --stamp:#a8326b; --line:#8fa99a; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --paper:#102334; --ink:#e4ece4; --stamp:#f08fbd; --line:#46677a; }
+  }
+  body {
+    margin:0; padding:2rem 1.25rem; color:var(--ink); font:1.1rem/1.6 Georgia, serif;
+    background:var(--paper) repeating-linear-gradient(transparent 0 31px, color-mix(in srgb, var(--line) 35%, transparent) 31px 32px);
+  }
+  main { max-width:38rem; margin:auto; }
+  h1 { font-size:2.6rem; line-height:1.1; margin:0 0 .5rem; }
+  h2 { font-size:1.4rem; margin:2.5rem 0 .5rem; border-bottom:3px double var(--line); }
+  a { color:var(--stamp); }
+  .stamp {
+    display:inline-block; border:3px dashed var(--stamp); color:var(--stamp);
+    border-radius:50%; padding:1.2rem 1rem; transform:rotate(-8deg); text-align:center;
+  }
+  ul { padding-left:1.2rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>My Field Journal</h1>
+  <p>Notes, pictures and playlists from wherever I am.</p>
+  <p class="stamp">Now in<br><strong>Austin, TX</strong></p>
+
+  <h2>Sketches and photos</h2>
+  <p>Add your pictures here. Put an image file next to this page, then use:<br>
+  <code>&lt;img src="photo.jpg" alt="what it shows" style="max-width:100%"&gt;</code></p>
+
+  <h2>Places</h2>
+  <ul>
+    <li><strong>Austin:</strong> write one thing you noticed this week.</li>
+    <li><strong>Next stop:</strong> somewhere you want to go.</li>
+  </ul>
+
+  <h2>Listening and watching</h2>
+  <ul>
+    <li><a href="https://open.spotify.com">My playlists</a> (swap in your profile link)</li>
+    <li><a href="https://letterboxd.com">What I’m watching</a> (swap in your profile link)</li>
+  </ul>
+</main>
+</body>
+</html>
